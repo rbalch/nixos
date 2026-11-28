@@ -67,7 +67,20 @@
     figma-linux
     # Battle.net (StarCraft 2) via Lutris's install script; winetricks for
     # occasional prefix fixes (corefonts, vcrun)
-    (lutris.override { extraPkgs = p: [ p.winetricks ]; })
+    # TODO: drop the lutris-unwrapped pin once nixpkgs-unstable ships 0.5.23
+    # (nixos-unstable already has it); Lutris warns that 0.5.22 is unsupported.
+    (lutris.override {
+      extraPkgs = p: [ p.winetricks ];
+      lutris-unwrapped = lutris-unwrapped.overrideAttrs (old: rec {
+        version = "0.5.23";
+        src = old.src.override {
+          tag = "v${version}";
+          hash = "sha256-3kR7I9vG7bWbuqn5luomn3f6nuJIc+9z90NLXRFolRY=";
+        };
+        # 0.5.23 already contains the GnomeDesktop fix nixpkgs patches in.
+        patches = [ ];
+      });
+    })
   ];
 
   networking = {
