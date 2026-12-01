@@ -7,7 +7,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("~/.config/hypr/start-wallpaper.sh")
     hl.exec_cmd("hyprctl setcursor GoogleDot-Blue 28")
     hl.exec_cmd("~/.config/hypr/start-session.sh lua")
-    hl.exec_cmd("handy") -- dictation daemon; toggle recording with Hyper+Space
+    hl.exec_cmd("handy") -- dictation daemon; toggle with Ctrl+Alt+Space or Hyper+Space; Hyper+H post-processes
     hl.exec_cmd("~/.config/hypr/start-blueman-applet.sh")
     hl.exec_cmd("~/.config/hypr/portal-resize.sh")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
