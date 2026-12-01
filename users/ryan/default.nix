@@ -1,4 +1,4 @@
-{ config, inputs, lib, pkgs, hostName, ... }:
+{ config, osConfig, inputs, lib, pkgs, hostName, ... }:
 
 let
     hypr-persist = import ../../packages/hypr-persist {
@@ -24,8 +24,10 @@ let
         export APPIMAGE_DEBUG_EXEC=${grok-bot-entry}
         ${builtins.readFile ./configs/grok-bot.sh}
     '';
-    # Text-to-speech client for the Kokoro server only Cortex runs
-    # (hosts/common/optional/kokoro.nix). Hyper+Backspace reads the selection.
+    # Text-to-speech client for the Kokoro server (hosts/common/optional/kokoro.nix).
+    # Hyper+Backspace reads the selection. Installed wherever the host imports
+    # that module, along with speak-watch and the let-me-know skill.
+    hasKokoro = osConfig.virtualisation.oci-containers.containers ? kokoro;
     speak = pkgs.writeShellApplication {
         name = "speak";
         runtimeInputs = [ pkgs.curl pkgs.jq pkgs.pipewire pkgs.wl-clipboard pkgs.libnotify pkgs.procps pkgs.sox ];
@@ -35,7 +37,7 @@ in {
     # Records when the primary selection and the clipboard last changed, so
     # `speak` reads whichever is newer. In Ghostty, herdr or Ghostty may own a
     # drag, so either one can hold the fresh text.
-    systemd.user.services.speak-watch = lib.mkIf (hostName == "cortex") {
+    systemd.user.services.speak-watch = lib.mkIf hasKokoro {
         Unit = {
             Description = "Track selection and clipboard changes for speak";
             PartOf = [ "graphical-session.target" ];
@@ -129,7 +131,7 @@ in {
         claude-desktop
         grok-bot
     ]
-    ++ lib.optionals (hostName == "cortex") [ speak ]
+    ++ lib.optionals hasKokoro [ speak ]
     ++ [
         (pkgs.writeShellScriptBin "docker-stop" ''
             #!/bin/bash
@@ -201,6 +203,10 @@ in {
     ];
 
     home.file = {
+        # Claude Code skill: "let me know" requests end with a spoken summary via speak.
+        ".claude/skills/let-me-know/SKILL.md" = lib.mkIf hasKokoro {
+            source = configs/claude/skills/let-me-know/SKILL.md;
+        };
         # Hyprland 0.56 prefers Lua at startup. Keep the legacy file during the
         # move so sessions that started with the old parser can still reload.
         ".config/hypr/hyprland.lua".source = configs/hyprland.lua;

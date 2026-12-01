@@ -11,15 +11,16 @@
 #
 # Overrides: KOKORO_URL, SPEAK_VOICE (a Kokoro mix, e.g. "bf_emma(2)+af_bella(1)"),
 # SPEAK_SPEED (0.25-4), SPEAK_LANG (b = British, a = American pronunciation),
-# SPEAK_PITCH (cents; -100 is one semitone down, 0 disables the shift).
+# SPEAK_SOX (sox effects applied after synthesis; empty disables them).
 
 url="${KOKORO_URL:-http://127.0.0.1:8880}"
-# Hindi voice for the accent, British pronunciation, Bella for warmth,
-# Nicole for breathiness; the pitch shift supplies the depth.
-voice="${SPEAK_VOICE:-hf_alpha(1.5)+bf_emma(1)+af_bella(0.7)+af_nicole(0.5)}"
+# Both Hindi voices for the accent and British pronunciation, with Emma and
+# Heart for polish. Kokoro has no pitch or tone control, so sox lowers the
+# pitch two semitones and darkens the EQ for a deep, rich voice.
+voice="${SPEAK_VOICE:-hf_beta(2)+hf_alpha(1)+bf_emma(0.7)+af_heart(0.8)}"
 speed="${SPEAK_SPEED:-1.2}"
 lang="${SPEAK_LANG:-b}"
-pitch="${SPEAK_PITCH:--150}"
+effects="${SPEAK_SOX-pitch -200 bass +4 treble -3}"
 pidfile="${XDG_RUNTIME_DIR:-/tmp}/speak.pid"
 state="${XDG_RUNTIME_DIR:-/tmp}/speak"
 
@@ -70,6 +71,11 @@ if [[ -z ${text//[[:space:]]/} ]]; then
 fi
 [[ -n ${text//[[:space:]]/} ]] || fail "nothing to say: pass text, pipe it in, or select some"
 
+# Text copied from PDFs carries ligature characters and spaced ellipses that
+# Kokoro mispronounces or reads as separate pauses.
+text=$(sed -e 's/ﬃ/ffi/g; s/ﬄ/ffl/g; s/ﬁ/fi/g; s/ﬂ/fl/g; s/ﬀ/ff/g' \
+    -e 's/ *\. \. \./.../g' <<<"$text")
+
 echo $$ >"$pidfile"
 trap 'rm -f "$pidfile"' EXIT
 
@@ -79,12 +85,13 @@ body=$(jq -nc --arg voice "$voice" --arg lang "$lang" --argjson speed "$speed" -
 
 # Kokoro streams raw 24 kHz mono s16 PCM, so playback starts before the whole
 # text is synthesized.
-# sox lowers the pitch after synthesis because Kokoro has no pitch control.
 reshape() {
-    if [[ $pitch == 0 ]]; then
+    if [[ -z $effects ]]; then
         cat
     else
-        sox -q -t raw -r 24000 -e signed -b 16 -c 1 - -t raw - pitch "$pitch"
+        local -a fx
+        read -ra fx <<<"$effects"
+        sox -q -t raw -r 24000 -e signed -b 16 -c 1 - -t raw - "${fx[@]}"
     fi
 }
 

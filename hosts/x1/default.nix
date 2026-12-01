@@ -8,6 +8,7 @@
     ../common/optional/hyprland.nix
     ../common/optional/vim.nix
     ../common/optional/bluetooth.nix
+    ../common/optional/kokoro.nix
   ];
 
   environment.systemPackages = with pkgs; [
