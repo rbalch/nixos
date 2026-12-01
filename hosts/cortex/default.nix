@@ -11,6 +11,7 @@
     ../common/optional/vim.nix
     ../common/optional/bluetooth.nix
     ../common/optional/unas.nix
+    ../common/optional/kokoro.nix
   ];
 
   # Windows dual-boot

@@ -109,6 +109,8 @@ hl.bind("CTRL + ALT + SPACE", hl.dsp.exec_cmd("handy --toggle-transcription"), {
 hl.bind("SUPER + CTRL + ALT + SHIFT + SPACE", hl.dsp.exec_cmd("handy --toggle-transcription"), { description = "Toggle dictation" })
 -- Hyper+H: Handy transcription with LLM post-processing.
 hl.bind("SUPER + CTRL + ALT + SHIFT + H", hl.dsp.exec_cmd("handy --toggle-post-process"), { description = "Toggle processed dictation" })
+-- Hyper+Backspace: read the highlighted text aloud through Kokoro; press again to stop.
+hl.bind("SUPER + CTRL + ALT + SHIFT + BACKSPACE", hl.dsp.exec_cmd("speak"), { description = "Speak selection" })
 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+"), { repeating = true, description = "Raise volume" })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%-"), { repeating = true, description = "Lower volume" })
