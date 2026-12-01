@@ -41,7 +41,7 @@ Fresh install: `nixos-install --no-write-lock-file --impure --flake github:rbalc
 
 | Host | Directory | Current setup |
 |---|---|---|
-| cortex | cortex | NVIDIA workstation; DP-1 at 7680×2160@120, scale 1.25; Windows dual boot; Steam, gamescope, gamemode; Wayle; Tether Bluetooth support |
+| cortex | cortex | NVIDIA workstation; DP-1 at 7680×2160@120, scale 1.25; Windows dual boot; Steam, gamescope, gamemode; Wayle; Tether Bluetooth support; Kokoro TTS |
 | brain-dongle | brain-dongle | NVIDIA GPU server; Hyprland and shared desktop apps still installed; vscode-server; DHCP on eno1/eno2 without NetworkManager; TCP ports 22 and 32400 open |
 | nix1 | x1 | ThinkPad iGPU; Lenovo X1 11th-gen hardware module; NetworkManager; Waybar; Docker |
 | razor | razor | Small host config with Docker and no NVIDIA module; still includes Hyprland and shared desktop apps; NetworkManager; Waybar |
@@ -106,6 +106,7 @@ The NVIDIA module selects the stable proprietary driver (`open = false`), enable
 - `Super+1..0` selects workspaces; adding Shift moves the window there.
 - Meh (Ctrl+Alt+Shift) plus arrows snaps to halves; Meh+Y/U/B/N selects top-left/top-right/bottom-left/bottom-right.
 - `Super+L` and `Ctrl+Alt+L` lock; `Super+Escape` opens the power menu.
+- Hyper (Super+Ctrl+Alt+Shift) + Backspace runs `speak` on Cortex; pressing it again stops playback.
 
 In `vscode.nix`, keep terminal overrides for Ctrl+J, Ctrl+E, Shift+Enter, and Shift+Tab. Ctrl+E explicitly sends byte `0x05`; Shift+Enter sends a backslash then carriage return. Shift+Tab sends ESC followed by `[Z`; its string contains a literal `0x1B` byte. Use `xxd` if that byte is unclear. Copy bindings also cover rendered webviews.
 
@@ -130,6 +131,7 @@ Keep `--ozone-platform=wayland`, `--password-store=gnome-libsecret`, and the run
 - `packages/herdr/default.nix` wraps a versioned binary with a fixed hash.
 - `cli.nix` enables ouija's Home Manager module on every profile and points it at `http://dgx:18440` (Tailscale MagicDNS). Hosts without Tailscale access to dgx get the binary but no server.
 - Handy excludes brain-dongle. Its override keeps ONNX Runtime on CPU to avoid the global CUDA rebuild, and a local patch adjusts its vLLM reasoning setting. Preserve the reasons in the adjacent comments.
+- Cortex runs Kokoro TTS (`hosts/common/optional/kokoro.nix`) as a GPU Docker container on `127.0.0.1:8880`, pinned by digest. `speak` (`configs/speak.sh`) reads arguments, stdin, or the newer of the primary selection and clipboard. The `speak-watch` user service tracks which changed last, because in Ghostty either herdr or Ghostty may own a drag. Kokoro has no pitch control, so `speak` lowers pitch with sox.
 
 ### Session and app cautions
 

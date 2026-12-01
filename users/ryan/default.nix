@@ -24,7 +24,31 @@ let
         export APPIMAGE_DEBUG_EXEC=${grok-bot-entry}
         ${builtins.readFile ./configs/grok-bot.sh}
     '';
+    # Text-to-speech client for the Kokoro server only Cortex runs
+    # (hosts/common/optional/kokoro.nix). Hyper+Backspace reads the selection.
+    speak = pkgs.writeShellApplication {
+        name = "speak";
+        runtimeInputs = [ pkgs.curl pkgs.jq pkgs.pipewire pkgs.wl-clipboard pkgs.libnotify pkgs.procps pkgs.sox ];
+        text = builtins.readFile ./configs/speak.sh;
+    };
 in {
+    # Records when the primary selection and the clipboard last changed, so
+    # `speak` reads whichever is newer. In Ghostty, herdr or Ghostty may own a
+    # drag, so either one can hold the fresh text.
+    systemd.user.services.speak-watch = lib.mkIf (hostName == "cortex") {
+        Unit = {
+            Description = "Track selection and clipboard changes for speak";
+            PartOf = [ "graphical-session.target" ];
+            After = [ "graphical-session.target" ];
+        };
+        Service = {
+            ExecStart = "${speak}/bin/speak --watch";
+            Restart = "on-failure";
+            RestartSec = 2;
+        };
+        Install.WantedBy = [ "graphical-session.target" ];
+    };
+
     home.stateVersion = "25.11";
 
     xdg.desktopEntries.grok-bot = lib.mkIf (lib.elem hostName [ "cortex" "nix1" ]) {
@@ -105,6 +129,7 @@ in {
         claude-desktop
         grok-bot
     ]
+    ++ lib.optionals (hostName == "cortex") [ speak ]
     ++ [
         (pkgs.writeShellScriptBin "docker-stop" ''
             #!/bin/bash
