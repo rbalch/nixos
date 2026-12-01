@@ -17,7 +17,7 @@ url="${KOKORO_URL:-http://127.0.0.1:8880}"
 # Hindi voice for the accent, British pronunciation, Bella for warmth,
 # Nicole for breathiness; the pitch shift supplies the depth.
 voice="${SPEAK_VOICE:-hf_alpha(1.5)+bf_emma(1)+af_bella(0.7)+af_nicole(0.5)}"
-speed="${SPEAK_SPEED:-0.95}"
+speed="${SPEAK_SPEED:-1.2}"
 lang="${SPEAK_LANG:-b}"
 pitch="${SPEAK_PITCH:--150}"
 pidfile="${XDG_RUNTIME_DIR:-/tmp}/speak.pid"
