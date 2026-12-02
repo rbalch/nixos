@@ -24,7 +24,8 @@
     package = pkgs.postgresql_18;
     extensions = ps: [ ps.pgvector ];
     enableTCPIP = false;
-    ensureDatabases = [ "braindongle" ];
+    # braindongle_test: throwaway DB for the test suite; never backed up.
+    ensureDatabases = [ "braindongle" "braindongle_test" ];
     ensureUsers = [
       {
         name = "ryan";
@@ -41,6 +42,9 @@
     psql -d braindongle -v ON_ERROR_STOP=1 -c 'CREATE EXTENSION IF NOT EXISTS vector'
     psql -d postgres -v ON_ERROR_STOP=1 -c 'ALTER DATABASE braindongle OWNER TO ryan'
     psql -d braindongle -v ON_ERROR_STOP=1 -c 'ALTER SCHEMA public OWNER TO ryan'
+    psql -d braindongle_test -v ON_ERROR_STOP=1 -c 'CREATE EXTENSION IF NOT EXISTS vector'
+    psql -d postgres -v ON_ERROR_STOP=1 -c 'ALTER DATABASE braindongle_test OWNER TO ryan'
+    psql -d braindongle_test -v ON_ERROR_STOP=1 -c 'ALTER SCHEMA public OWNER TO ryan'
   '';
 
   services.postgresqlBackup = {
