@@ -18,7 +18,7 @@ let
     # (missing /lib), which crashes npm's globalDir lookup with ENOENT.
     npx = "${pkgs.nodejs_24}/bin/node ${pkgs.nodejs_24}/lib/node_modules/npm/bin/npx-cli.js";
 in {
-    imports = [ inputs.ouija.homeManagerModules.default ];
+    imports = [ inputs.ouija.homeManagerModules.default ./atuin.nix ];
 
     # Yes/no, choice, and score questions against the System One decision
     # server on dgx, reached by its Tailscale MagicDNS name.
