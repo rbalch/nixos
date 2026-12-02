@@ -12,6 +12,7 @@
     ../common/optional/openrig.nix
     ../common/optional/unas.nix
     ../common/optional/backup.nix
+    ./postgres.nix
     # ./timers.nix  # moved to openclaw
   ];
 

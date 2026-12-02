@@ -42,7 +42,7 @@ Fresh install: `nixos-install --no-write-lock-file --impure --flake github:rbalc
 | Host | Directory | Current setup |
 |---|---|---|
 | cortex | cortex | NVIDIA workstation; DP-1 at 7680×2160@120, scale 1.25; Windows dual boot; Steam, gamescope, gamemode; Wayle; Tether Bluetooth support; Kokoro TTS |
-| brain-dongle | brain-dongle | NVIDIA GPU server; Hyprland and shared desktop apps still installed; vscode-server; DHCP on eno1/eno2 without NetworkManager; TCP ports 22 and 32400 open |
+| brain-dongle | brain-dongle | NVIDIA GPU server; Hyprland and shared desktop apps still installed; vscode-server; PostgreSQL 18 + pgvector for braindongle (local socket only, nightly dump picked up by restic; `postgres.nix`); DHCP on eno1/eno2 without NetworkManager; TCP ports 22 and 32400 open |
 | nix1 | x1 | ThinkPad iGPU; Lenovo X1 11th-gen hardware module; NetworkManager; Waybar; Docker; Kokoro TTS on CPU |
 | razor | razor | Small host config with Docker and no NVIDIA module; still includes Hyprland and shared desktop apps; NetworkManager; Waybar |
 | sparq-lappy | sparq-lappy | NixOS-WSL on x86_64; CLI tools, Docker, Tailscale, vscode-server; uses `users/ryan/wsl.nix` |
