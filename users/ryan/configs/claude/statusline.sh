@@ -114,7 +114,7 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
     fi
 
     # Build the prompt with git info
-    printf "\e[32m%s@%s\e[0m:\e[34m%s\e[0m (\e[33m\ue0a0 %s%s\e[0m) [\e[36m%s\e[0m] \e[35mctx:%s%%\e[0m" \
+    printf "\e[32m%s@%s\e[0m:\e[34m%s\e[0m (\e[33m\356\202\240 %s%s\e[0m) [\e[36m%s\e[0m] \e[35mctx:%s%%\e[0m" \
         "$user" "$host" "$pwd_path" "$branch" "$git_status" "$model" "$ctx_pct"
 else
     # Not in a git repo

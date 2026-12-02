@@ -46,7 +46,12 @@ in
     enableZshIntegration = true;
     nix-direnv.enable = true;
     config = {
-      global.hide_env_diff = true;
+      global = {
+        hide_env_diff = true;
+        # Show only nix-direnv cache rebuilds, warnings, and slow loads;
+        # drop routine "loading"/"using flake" lines. Errors bypass the filter.
+        log_filter = "invalidated|Renewed cache|out of date|does not exist|failed|could not|Fallback|taking a while";
+      };
       # Trust every .envrc under ~/code without `direnv allow`.
       whitelist.prefix = [ "${config.home.homeDirectory}/code/" ];
     };
