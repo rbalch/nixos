@@ -17,9 +17,13 @@
       cortex.pull = "ssh://cortex";
       sparq-hd.pull = "ssh://sparq-hd";
     };
-    # No webhook yet: alert exits 1 on bad nights. Once the file exists
-    # (sudo install -m600 /dev/stdin /etc/bdongle/slack-webhook), set:
-    #   slackWebhookFile = "/etc/bdongle/slack-webhook";
-    slackWebhookFile = null;
+    # Slack bot app. The tokens (slack_bot_token, slack_app_token) live in
+    # this root-only 0600 file, made by hand; never put them in Nix. systemd
+    # hands the file to the alert and bdongle-slack units only.
+    secretsFile = "/etc/bdongle/secrets.toml";
+    slackChannel = "C0CNX6C4B42"; # #brain-dongle
+    # Slack member IDs the bot answers. With this set, the module adds the
+    # always-on bdongle-slack service (Socket Mode, outbound only).
+    slackAllowedUsers = [ "UAAS6DL5A" ];
   };
 }
