@@ -1,9 +1,30 @@
 {
   "nodes": {
+    "brain-dongle": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796263880,
+        "narHash": "sha256-/LVXQBUhLKEDyRCZzjXX58ugY//qkjZB0VbRk+U6o18=",
+        "owner": "rbalch",
+        "repo": "brain-dongle",
+        "rev": "e5cc13b565cda7239764dc789c891a591df28ee4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rbalch",
+        "ref": "v0.2.0",
+        "repo": "brain-dongle",
+        "type": "github"
+      }
+    },
     "claude-desktop-repo": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-gRBvf9iJ6OgL98Z8p7ROyhXQsSk9d0N3I64gethxuh0=",
+        "narHash": "sha256-ZFUcijMkcN5sFEcur4df4BH76fSZ9tW2dtSC7vV/MVw=",
         "type": "file",
         "url": "https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages"
       },
@@ -273,6 +294,7 @@
     },
     "root": {
       "inputs": {
+        "brain-dongle": "brain-dongle",
         "claude-desktop-repo": "claude-desktop-repo",
         "home-manager": "home-manager",
         "hypr-persist": "hypr-persist",

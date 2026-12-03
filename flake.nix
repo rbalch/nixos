@@ -31,6 +31,12 @@
             url = "github:rbalch/ouija";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        # Pin a release tag, never a branch: boxes build only released code.
+        brain-dongle = {
+            url = "github:rbalch/brain-dongle/v0.2.0";
+            inputs.nixpkgs.follows = "nixpkgs";
+            inputs.home-manager.follows = "home-manager";
+        };
         tether = {
             url = "github:zackb/tether";
             inputs.nixpkgs.follows = "nixpkgs";

@@ -13,6 +13,7 @@
     ../common/optional/unas.nix
     ../common/optional/backup.nix
     ./postgres.nix
+    ./braindongle.nix
     # ./timers.nix  # moved to openclaw
   ];
 
