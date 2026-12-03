@@ -15,6 +15,7 @@
     hosts = {
       brain-dongle.pull = "local";
       cortex.pull = "ssh://cortex";
+      sparq-hd.pull = "ssh://sparq-hd";
     };
     # No webhook yet: alert exits 1 on bad nights. Once the file exists
     # (sudo install -m600 /dev/stdin /etc/bdongle/slack-webhook), set:
