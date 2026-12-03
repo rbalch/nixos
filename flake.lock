@@ -7,16 +7,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796317799,
-        "narHash": "sha256-vs/LCOKVSJIiQhuK0vhkkhE0x94Vmj/BWWPkI2bXOzU=",
+        "lastModified": 1796329935,
+        "narHash": "sha256-DssJbritFV21iUXqp+i8pz/JYOhem7JmRlWJz0nVXFg=",
         "owner": "rbalch",
         "repo": "brain-dongle",
-        "rev": "1a24b18fbdf742ea489a2ff2e54d373853326221",
+        "rev": "2fa0bb5aa67ea0b82febe0354a0ec055f2ddb677",
         "type": "github"
       },
       "original": {
         "owner": "rbalch",
-        "ref": "v0.3.0",
+        "ref": "v0.4.0",
         "repo": "brain-dongle",
         "type": "github"
       }

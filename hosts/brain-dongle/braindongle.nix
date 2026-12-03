@@ -25,5 +25,9 @@
     # Slack member IDs the bot answers. With this set, the module adds the
     # always-on bdongle-slack service (Socket Mode, outbound only).
     slackAllowedUsers = [ "UAAS6DL5A" ];
+    # Nightly `bdongle embed` (04:00, after ingest) against the vLLM server
+    # on dgx. Set both or neither; the module asserts it.
+    embedUrl = "http://dgx.braindongle.com:8082/v1/";
+    embedModel = "Qwen3-Embedding-8B";
   };
 }
