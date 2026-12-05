@@ -29,5 +29,9 @@
     # on dgx. Set both or neither; the module asserts it.
     embedUrl = "http://dgx.braindongle.com:8082/v1/";
     embedModel = "Qwen3-Embedding-8B";
+    # Nightly `bdongle dream` (04:30 until 07:00, then a Slack recap)
+    # against the LLM server on dgx. Set both or neither; needs the embedder.
+    llmUrl = "http://dgx.braindongle.com:8081/v1/";
+    llmModel = "inkling-2-mini";
   };
 }

@@ -33,7 +33,7 @@
         };
         # Pin a release tag, never a branch: boxes build only released code.
         brain-dongle = {
-            url = "github:rbalch/brain-dongle/v0.4.0";
+            url = "github:rbalch/brain-dongle/v0.5.0";
             inputs.nixpkgs.follows = "nixpkgs";
             inputs.home-manager.follows = "home-manager";
         };
