@@ -16,6 +16,9 @@
       brain-dongle.pull = "local";
       cortex.pull = "ssh://cortex";
       sparq-hd.pull = "ssh://sparq-hd";
+      # Work machine: off at weekends. Five-field cron, local time. While it
+      # matches, pull skips the host and alert does not count it as silent.
+      sparq-hd.skip = [ "* * * * sat,sun" ];
     };
     # Slack bot app. The tokens (slack_bot_token, slack_app_token) live in
     # this root-only 0600 file, made by hand; never put them in Nix. systemd
