@@ -245,6 +245,7 @@ in {
         };
         ".config/hypr/snap.sh" = { source = configs/hypr/snap.sh; executable = true; };
         ".config/hypr/power-menu.sh" = { source = configs/hypr/power-menu.sh; executable = true; };
+        ".config/hypr/lock-menu.sh" = { source = configs/hypr/lock-menu.sh; executable = true; };
         ".config/hypr/keybindings-menu.sh" = { source = configs/hypr/keybindings-menu.sh; executable = true; };
         ".config/hypr/portal-resize.sh" = { source = configs/hypr/portal-resize.sh; executable = true; };
         # Cortex lets Wayle own awww. Other hosts still start the same static

@@ -120,6 +120,7 @@ hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+"), { repea
 
 hl.bind("SUPER + L", hl.dsp.exec_cmd("loginctl lock-session"), { description = "Lock screen" })
 hl.bind("CTRL + ALT + L", hl.dsp.exec_cmd("loginctl lock-session"), { description = "Lock screen" })
+hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("~/.config/hypr/lock-menu.sh"), { description = "Lock / screen off menu" })
 hl.bind("SUPER + ESCAPE", hl.dsp.exec_cmd("~/.config/hypr/power-menu.sh"), { description = "Power menu" })
 
 hl.window_rule({
