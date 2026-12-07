@@ -20,9 +20,9 @@
       # matches, pull skips the host and alert does not count it as silent.
       sparq-hd.skip = [ "* * * * sat,sun" ];
     };
-    # Slack bot app. The tokens (slack_bot_token, slack_app_token) live in
-    # this root-only 0600 file, made by hand; never put them in Nix. systemd
-    # hands the file to the alert and bdongle-slack units only.
+    # Secrets (slack_bot_token, slack_app_token, serve_token) live in this
+    # root-only 0600 file, made by hand; never put them in Nix. systemd hands
+    # the file only to the units that need it, with LoadCredential.
     secretsFile = "/etc/bdongle/secrets.toml";
     slackChannel = "C0CNX6C4B42"; # #brain-dongle
     # Slack member IDs the bot answers. With this set, the module adds the
@@ -36,5 +36,8 @@
     # against the LLM server on dgx. Set both or neither; needs the embedder.
     llmUrl = "http://dgx.braindongle.com:8081/v1/";
     llmModel = "inkling-2-mini";
+    # bdongle serve (/prime and MCP) on port 8765. The firewall opens it on
+    # tailscale0 only. Clients send serve_token from ~/.config/bdongle/token.
+    serve = true;
   };
 }
