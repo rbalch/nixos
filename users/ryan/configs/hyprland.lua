@@ -46,6 +46,9 @@ hl.config({
     -- Without a threshold, Super+click lifts and re-drops a tiled window.
     binds = { drag_threshold = 10 },
     decoration = { rounding = 10 },
+    -- Let a fresh hyprlock take over if the first one dies or never gets a
+    -- surface (NVKMS GEM alloc failures under VRAM pressure on cortex).
+    misc = { allow_session_lock_restore = true },
     animations = { enabled = true },
 })
 
