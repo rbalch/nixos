@@ -71,7 +71,7 @@ Cortex and nix1 set up the hyprlock PAM service, GNOME Keyring, and power-button
 - `ryan` has passwordless sudo and groups `wheel`, `networkmanager`, `docker`, `input`, `libvirtd`, and `kvm`.
 - Tailscale runs on all hosts. Join each host with `sudo tailscale up`; login state lives in `/var/lib/tailscale`.
 - Printing and Avahi run on all hosts except brain-dongle. Cortex also uses Avahi for AirPlay.
-- Common tools include `htop`, `nvtopPackages.full`, `jq`, and `curl`. Meslo Nerd Fonts supplies the monospace font.
+- Common tools include `htop`, `nvtop`, `jq`, and `curl`. Meslo Nerd Fonts supplies the monospace font.
 - `allowUnfree` appears in `hosts/common/default.nix`, `users/ryan/configs/config.nix`, and `flake.nix`'s `nixConfig`. Review all three when changing that policy; they are distinct config locations.
 
 ### Docker and NVIDIA

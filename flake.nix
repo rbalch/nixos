@@ -35,7 +35,6 @@
         brain-dongle = {
             url = "github:rbalch/brain-dongle/v0.5.1";
             inputs.nixpkgs.follows = "nixpkgs";
-            inputs.home-manager.follows = "home-manager";
         };
         tether = {
             url = "github:zackb/tether";

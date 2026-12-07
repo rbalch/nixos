@@ -28,7 +28,7 @@
   environment.systemPackages = with pkgs; [
     bubblewrap
     imagemagick
-    nvtopPackages.full
+    nvtop
   ];
 
   # Printing and wireless printer discovery
