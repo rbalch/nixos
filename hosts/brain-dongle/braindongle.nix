@@ -36,6 +36,9 @@
     # against the LLM server on dgx. Set both or neither; needs the embedder.
     llmUrl = "http://dgx.braindongle.com:8081/v1/";
     llmModel = "inkling-2-mini";
+    # The dream and `bdongle lessons requalify` have the LLM judge a lesson's
+    # evidence before it goes live. Needs llmUrl and llmModel.
+    judge = true;
     # bdongle serve (/prime and MCP) on port 8765. The firewall opens it on
     # tailscale0 only. Clients send serve_token from ~/.config/bdongle/token.
     serve = true;
