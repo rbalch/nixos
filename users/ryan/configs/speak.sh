@@ -98,4 +98,4 @@ reshape() {
 curl -sfN "$url/v1/audio/speech" -H 'Content-Type: application/json' -d "$body" \
     | reshape \
     | pw-play --raw --rate 24000 --channels 1 --format s16 - \
-    || { [[ -e $pidfile ]] && fail "Kokoro request failed; is the server up at $url?"; }
+    || { [[ -e $pidfile ]] && fail "Kokoro request failed; is the server up at $url? (sudo systemctl start docker-kokoro)"; }
