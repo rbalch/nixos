@@ -1,9 +1,15 @@
-{ lib, pkgs, ... }:
+{ inputs, lib, pkgs, ... }:
 
 # Boot-free settings shared by every host, native or WSL. Native hosts get
 # this through hosts/common/default.nix; WSL imports it directly because
 # default.nix also enables the bootloader and desktop services.
 {
+  imports = [ inputs.usenaut.nixosModules.default ];
+
+  # Easynews client (CLI + MCP server). Config, secrets and prefs live in
+  # ~/.config/usenaut/ and stay out of Nix.
+  programs.usenaut.enable = true;
+
   # Nix settings
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.auto-optimise-store = true;

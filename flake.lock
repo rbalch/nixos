@@ -100,6 +100,24 @@
         "type": "github"
       }
     },
+    "flake-utils": {
+      "inputs": {
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -304,8 +322,24 @@
         "nixpkgs": "nixpkgs_2",
         "ouija": "ouija",
         "tether": "tether",
+        "usenaut": "usenaut",
         "vscode-server": "vscode-server",
         "xremap-flake": "xremap-flake"
+      }
+    },
+    "systems": {
+      "locked": {
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
       }
     },
     "tether": {
@@ -325,6 +359,28 @@
       "original": {
         "owner": "zackb",
         "repo": "tether",
+        "type": "github"
+      }
+    },
+    "usenaut": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797031835,
+        "narHash": "sha256-ZjgyNggJleCPdlsOA4+wJW4POvO1HX0BbgCJdv6lD70=",
+        "owner": "rbalch",
+        "repo": "Usenaut",
+        "rev": "685cd0ba31fe619a4fdd313b92202ce8716821a9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rbalch",
+        "ref": "v2026.12.11",
+        "repo": "Usenaut",
         "type": "github"
       }
     },
