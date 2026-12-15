@@ -34,7 +34,7 @@
         # Pin a release tag, never a branch: boxes build only released code.
         # No binary cache: every host compiles Usenaut when this pin moves.
         usenaut = {
-            url = "github:rbalch/Usenaut/v2026.12.13";
+            url = "github:rbalch/Usenaut/v2026.12.15";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         brain-dongle = {
