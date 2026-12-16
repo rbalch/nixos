@@ -129,7 +129,7 @@ Keep `--ozone-platform=wayland`, `--password-store=gnome-libsecret`, and the run
 - Claude Code installs to `~/.local/bin/claude` through a first-run Home Manager hook. Keep this native install and its own update path, rather than a nixpkgs package or npx launch wrapper.
 - Pi and Grok also have first-run install hooks outside the Nix store. Each installer is capped at 120 s and `mkHost` raises the Home Manager unit timeout to 15 min. Codex and Gemini use npx wrappers in `cli.nix`; their versions are not fixed by `flake.lock`.
 - `packages/herdr/default.nix` wraps a versioned binary with a fixed hash.
-- `cli.nix` enables ouija's Home Manager module on every profile and points it at `http://dgx:18440` (Tailscale MagicDNS). Hosts without Tailscale access to dgx get the binary but no server.
+- `cli.nix` enables ouija's Home Manager module on every profile and points it at `http://dgx:8083` (Tailscale MagicDNS). Hosts without Tailscale access to dgx get the binary but no server.
 - `hosts/common/base.nix` enables Usenaut's NixOS module on every host. The input pins a
   release tag; bump it to upgrade. There is no binary cache, so each host compiles it.
   Its config, secrets, and prefs live in `~/.config/usenaut/`; keep them, and the LLM

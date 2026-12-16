@@ -21,10 +21,12 @@ in {
     imports = [ inputs.ouija.homeManagerModules.default ./atuin.nix ];
 
     # Yes/no, choice, and score questions against the System One decision
-    # server on dgx, reached by its Tailscale MagicDNS name.
+    # server on dgx, reached by its Tailscale MagicDNS name. Port 8083 is the
+    # replacement for karpo (:18440); it serves /health, not /healthz, so
+    # `ouija config --check` reports it unreachable until ouija learns /health.
     programs.ouija = {
         enable = true;
-        settings.url = "http://dgx:18440";
+        settings.url = "http://dgx:8083";
     };
 
     # Defaults only: the Home Manager NixOS/nix-darwin modules set these from
