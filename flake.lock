@@ -297,11 +297,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795465403,
-        "narHash": "sha256-d/MET1MikamKsXfvRECswQGkGKZB5lDKL/zP5S+gC2Y=",
+        "lastModified": 1797443432,
+        "narHash": "sha256-Y57cwjbsinEF34bB6jxvzmNa7sqkMZQPylbtVTDG1Cc=",
         "owner": "rbalch",
         "repo": "ouija",
-        "rev": "6365366602ba5145715dd36f8c022dd21f5ad9c8",
+        "rev": "732b62b07104f2c29ece1a3336a785ce2486e644",
         "type": "github"
       },
       "original": {
