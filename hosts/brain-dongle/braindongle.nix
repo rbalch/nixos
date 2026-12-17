@@ -42,5 +42,10 @@
     # bdongle serve (/prime and MCP) on port 8765. The firewall opens it on
     # tailscale0 only. Clients send serve_token from ~/.config/bdongle/token.
     serve = true;
+    # Observe Codex approval requests from enrolled hosts.
+    approvals = true;
+    approvalsLive = false;
+    decisionUrl = "http://dgx:8083";
+    decisionModel = "nemotron-3.5-decision-8b";
   };
 }
