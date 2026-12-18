@@ -1,5 +1,7 @@
 # TODO
 
+- [ ] After Cortex's next monthly upgrade (January 2027), retest hardware cursors. Run `hyprctl eval 'hl.config({ cursor = { no_hardware_cursors = 2 } })'` and check that `hyprctl monitors` shows `hardwareCursorsInUse: true`. Drag backward from the end of a word several times. If the last letter stays selected, remove both cursor overrides in `users/ryan/default.nix`. If it still drops out, run `hyprctl reload` to restore the software cursor.
+
 - [ ] Suspend and resume cortex by hand once on Aquamarine 0.15.1. The Hyprland pin (Aquamarine 0.14) was removed on 2026-10-25 after five 10-minute DPMS idle wakes passed on NVIDIA 595.104.02, but S3 resume, the case in hyprwm/aquamarine#433, is still untested. If DP-1 stays black or shows 0x0 after resume, copy `/run/user/1000/hypr/*/hyprland.log` from a TTY before rebooting, then pin Aquamarine 0.14 again.
 - [ ] After rebuilding cortex, test sharing a Chrome window in Zoom. Confirm that XDPH no longer logs `Incompatible formats, renegotiate stream` followed by `tried scheduling on already scheduled cb`. The local XDPH patches were dropped on 2026-11-12: nixpkgs now ships XDPH 1.5.0, which includes upstream commits `688feb3d` and `59d429bf`.
 - [ ] Verify Claude Desktop can persist sign-in through GNOME Keyring after a full SDDM logout/login on cortex. If it still reports that no system keyring is available, inspect the user Secret Service (`org.freedesktop.secrets`) and `gnome-keyring-daemon` before changing the Claude password-store backend.

@@ -209,8 +209,18 @@ in {
         };
         # Hyprland 0.56 prefers Lua at startup. Keep the legacy file during the
         # move so sessions that started with the old parser can still reload.
-        ".config/hypr/hyprland.lua".source = configs/hyprland.lua;
-        ".config/hypr/hyprland.conf".source = configs/hyprland.conf;
+        # On Cortex with NVIDIA 620.85.02, backward drags missed the last
+        # letter. Software cursors fixed it. Retest after the next upgrade (TODO.md).
+        ".config/hypr/hyprland.lua".text = builtins.readFile ./configs/hyprland.lua
+            + lib.optionalString (hostName == "cortex") ''
+                hl.config({ cursor = { no_hardware_cursors = 1 } })
+            '';
+        ".config/hypr/hyprland.conf".text = builtins.readFile ./configs/hyprland.conf
+            + lib.optionalString (hostName == "cortex") ''
+                cursor {
+                    no_hardware_cursors = 1
+                }
+            '';
         ".pi/agent/models.json".source = configs/pi/models.json;
         "Pictures/backgrounds/earth.jpg".source = backgrounds/earth.jpg;
         # JWST Tarantula Nebula. The 32:9 strip is cropped for Cortex, where
