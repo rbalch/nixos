@@ -8,11 +8,7 @@ let
     # Network installers for CLIs that update themselves; see lib/hm-bootstrap.nix.
     bootstrap = import ../../lib/hm-bootstrap.nix { inherit lib pkgs; };
 
-    # Codex calls this after a turn. BEL lets the active terminal choose how
-    # to alert instead of tying Codex to a desktop sound player.
-    codex-notify = pkgs.writeShellScript "codex-notify" ''
-        printf '\a' > /dev/tty
-    '';
+    codexPython = pkgs.python3.withPackages (ps: [ ps.tomlkit ]);
 
     # npx through full Node: the nixpkgs npx shebang points to nodejs-slim
     # (missing /lib), which crashes npm's globalDir lookup with ENOENT.
@@ -91,9 +87,7 @@ in {
         tmux
         # AI CLIs via npx; their versions are not fixed by flake.lock.
         (pkgs.writeShellScriptBin "codex" ''
-          exec ${npx} @openai/codex@latest \
-            --config 'notify=["${codex-notify}"]' \
-            "$@"
+          exec ${npx} @openai/codex@latest "$@"
         '')
         (pkgs.writeShellScriptBin "gemini" ''
           exec ${npx} @google/gemini-cli@latest "$@"
@@ -110,6 +104,12 @@ in {
         ".pi/agent/extensions/italic-yellow.ts".source = ./configs/pi/extensions/italic-yellow.ts;
         ".claude/statusline.sh".source = ./configs/claude/statusline.sh;
     };
+
+    # Codex edits both files. Keep writable copies and merge each default
+    # separately so local changes survive rebuilds. See docs/codex.md.
+    home.activation.codexDefaults = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+        run ${codexPython}/bin/python3 ${./codex-defaults.py} ${./configs/codex}
+    '';
 
     # Claude Code rewrites settings.json itself, so merge only the statusLine
     # key instead of linking a read-only file from the store.

@@ -1,0 +1,4 @@
+[tui]
+theme = "mocha-context-green"
+status_line = ["model-with-reasoning", "current-dir", "git-branch", "context-used", "thread-name"]
+notifications = ["async-question", "plan-mode-prompt", "approval-requested"]

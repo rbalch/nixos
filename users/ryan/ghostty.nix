@@ -17,8 +17,7 @@ in {
             window-width = 160;
             window-height = 70;
         } // lib.optionalAttrs (!isDarwin) {
-            # Codex sends BEL with its turn notice, so Ghostty plays this sound
-            # beside the desktop popup. macOS keeps its own bell behavior.
+            # Play this sound for terminal bells. macOS keeps its own behavior.
             bell-features = "audio";
             bell-audio-path = "${pkgs.sound-theme-freedesktop}/share/sounds/freedesktop/stereo/complete.oga";
             bell-audio-volume = 0.4;
