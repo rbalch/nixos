@@ -212,10 +212,19 @@ in {
         # On Cortex with NVIDIA 620.85.02, backward drags missed the last
         # letter. Software cursors fixed it. Retest after the next upgrade (TODO.md).
         ".config/hypr/hyprland.lua".text = builtins.readFile ./configs/hyprland.lua
+            # On the ThinkPad, center the master only once a stack exists.
+            + lib.optionalString (hostName == "nix1") ''
+                hl.config({ master = { slave_count_for_center_master = 1 } })
+            ''
             + lib.optionalString (hostName == "cortex") ''
                 hl.config({ cursor = { no_hardware_cursors = 1 } })
             '';
         ".config/hypr/hyprland.conf".text = builtins.readFile ./configs/hyprland.conf
+            + lib.optionalString (hostName == "nix1") ''
+                master {
+                    slave_count_for_center_master = 1
+                }
+            ''
             + lib.optionalString (hostName == "cortex") ''
                 cursor {
                     no_hardware_cursors = 1
