@@ -24,7 +24,7 @@
     "claude-desktop-repo": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-jNXTaercy9GOP8TBOV2BZ9Cys1/Gl72WhmO3soHw+y4=",
+        "narHash": "sha256-ENx6mNsszbnrOBJS/DaJjkPnllrp6GIZ8FQ8TVCBDnI=",
         "type": "file",
         "url": "https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages"
       },
