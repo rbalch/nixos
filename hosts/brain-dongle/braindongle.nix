@@ -46,6 +46,7 @@
     approvals = true;
     approvalsLive = false;
     decisionUrl = "http://dgx:8083";
+    approvalTailscalePeer = "nJrvMVQi7211CNTRL";
     decisionModel = "nemotron-3.5-decision-8b";
   };
 }

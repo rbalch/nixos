@@ -38,7 +38,7 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         brain-dongle = {
-            url = "github:rbalch/brain-dongle/v0.8.0";
+            url = "github:rbalch/brain-dongle/v2026.12.23";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         tether = {

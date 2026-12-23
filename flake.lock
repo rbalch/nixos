@@ -4,19 +4,20 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "seshat": "seshat"
       },
       "locked": {
-        "lastModified": 1797522443,
-        "narHash": "sha256-TrII5ArbB79mM1QieP4bNwuWYp9jCOEh+Y70TxQFuSw=",
+        "lastModified": 1798046562,
+        "narHash": "sha256-uGo0JnILUTvKHJjUdCnAaBaZNC+vU+VejEOTUWwc22s=",
         "owner": "rbalch",
         "repo": "brain-dongle",
-        "rev": "c366d2b2070c179d7d01d834660c3e98387354b7",
+        "rev": "8e3a5f478310c4912c339e648a5be49278c93116",
         "type": "github"
       },
       "original": {
         "owner": "rbalch",
-        "ref": "v0.8.0",
+        "ref": "v2026.12.23",
         "repo": "brain-dongle",
         "type": "github"
       }
@@ -325,6 +326,23 @@
         "usenaut": "usenaut",
         "vscode-server": "vscode-server",
         "xremap-flake": "xremap-flake"
+      }
+    },
+    "seshat": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797887812,
+        "narHash": "sha256-f4ksEc9+jDbuTKdZh9x6QoApd7Z67nHOqHQBuhVdkTA=",
+        "owner": "rbalch",
+        "repo": "seshat",
+        "rev": "d8ba5330714f9c6b2b903f4e0268e82ed30021a8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rbalch",
+        "repo": "seshat",
+        "rev": "d8ba5330714f9c6b2b903f4e0268e82ed30021a8",
+        "type": "github"
       }
     },
     "systems": {
