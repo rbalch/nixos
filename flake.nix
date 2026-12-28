@@ -40,6 +40,10 @@
         brain-dongle = {
             url = "github:rbalch/brain-dongle/v2026.12.23";
             inputs.nixpkgs.follows = "nixpkgs";
+            inputs.seshat = {
+                url = "github:rbalch/seshat/6f1209fd21584ccf7d531ee4dee39bc51f4f3977";
+                flake = false;
+            };
         };
         tether = {
             url = "github:zackb/tether";

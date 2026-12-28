@@ -331,17 +331,17 @@
     "seshat": {
       "flake": false,
       "locked": {
-        "lastModified": 1797887812,
-        "narHash": "sha256-f4ksEc9+jDbuTKdZh9x6QoApd7Z67nHOqHQBuhVdkTA=",
+        "lastModified": 1798055271,
+        "narHash": "sha256-pkar7Tt/OEDWus8Ajm1wn+k0W+T00ocMlxCpmXRLArM=",
         "owner": "rbalch",
         "repo": "seshat",
-        "rev": "d8ba5330714f9c6b2b903f4e0268e82ed30021a8",
+        "rev": "6f1209fd21584ccf7d531ee4dee39bc51f4f3977",
         "type": "github"
       },
       "original": {
         "owner": "rbalch",
         "repo": "seshat",
-        "rev": "d8ba5330714f9c6b2b903f4e0268e82ed30021a8",
+        "rev": "6f1209fd21584ccf7d531ee4dee39bc51f4f3977",
         "type": "github"
       }
     },
