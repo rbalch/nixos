@@ -8,16 +8,16 @@
         "seshat": "seshat"
       },
       "locked": {
-        "lastModified": 1798046562,
-        "narHash": "sha256-uGo0JnILUTvKHJjUdCnAaBaZNC+vU+VejEOTUWwc22s=",
+        "lastModified": 1798492951,
+        "narHash": "sha256-vv9B6pALX4h3zqYeAV1FyCq0Zc/GlJCZ/QQK+FkzzIo=",
         "owner": "rbalch",
         "repo": "brain-dongle",
-        "rev": "8e3a5f478310c4912c339e648a5be49278c93116",
+        "rev": "c3d7ea96b28202903e5a5a311522897e109f0bdd",
         "type": "github"
       },
       "original": {
         "owner": "rbalch",
-        "ref": "v2026.12.23",
+        "ref": "v2026.12.28",
         "repo": "brain-dongle",
         "type": "github"
       }
