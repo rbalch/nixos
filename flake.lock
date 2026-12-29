@@ -8,16 +8,16 @@
         "seshat": "seshat"
       },
       "locked": {
-        "lastModified": 1798492951,
-        "narHash": "sha256-vv9B6pALX4h3zqYeAV1FyCq0Zc/GlJCZ/QQK+FkzzIo=",
+        "lastModified": 1798575963,
+        "narHash": "sha256-F2vdzS1eLStDV1fCWXqCEeuktL+oijgdcZPgrXGDycU=",
         "owner": "rbalch",
         "repo": "brain-dongle",
-        "rev": "c3d7ea96b28202903e5a5a311522897e109f0bdd",
+        "rev": "0b02c06c485833ec95f33a075a0bd1a51113418e",
         "type": "github"
       },
       "original": {
         "owner": "rbalch",
-        "ref": "v2026.12.28",
+        "ref": "v2026.12.29",
         "repo": "brain-dongle",
         "type": "github"
       }
@@ -331,17 +331,17 @@
     "seshat": {
       "flake": false,
       "locked": {
-        "lastModified": 1798055271,
-        "narHash": "sha256-pkar7Tt/OEDWus8Ajm1wn+k0W+T00ocMlxCpmXRLArM=",
+        "lastModified": 1798577688,
+        "narHash": "sha256-wkniE6euZPnh85WYAyL+H/my4G6K6vyuvMD/chp+Jr4=",
         "owner": "rbalch",
         "repo": "seshat",
-        "rev": "6f1209fd21584ccf7d531ee4dee39bc51f4f3977",
+        "rev": "5dfec6342e38330d81c6d4bd122aa5bb491d63b7",
         "type": "github"
       },
       "original": {
         "owner": "rbalch",
         "repo": "seshat",
-        "rev": "6f1209fd21584ccf7d531ee4dee39bc51f4f3977",
+        "rev": "5dfec6342e38330d81c6d4bd122aa5bb491d63b7",
         "type": "github"
       }
     },

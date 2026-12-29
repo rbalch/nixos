@@ -38,10 +38,10 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         brain-dongle = {
-            url = "github:rbalch/brain-dongle/v2026.12.28";
+            url = "github:rbalch/brain-dongle/v2026.12.29";
             inputs.nixpkgs.follows = "nixpkgs";
             inputs.seshat = {
-                url = "github:rbalch/seshat/6f1209fd21584ccf7d531ee4dee39bc51f4f3977";
+                url = "github:rbalch/seshat/5dfec6342e38330d81c6d4bd122aa5bb491d63b7";
                 flake = false;
             };
         };
