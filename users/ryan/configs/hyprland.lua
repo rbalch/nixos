@@ -10,7 +10,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("handy") -- dictation daemon; toggle with Ctrl+Alt+Space or Hyper+Space; Hyper+H post-processes
     hl.exec_cmd("~/.config/hypr/start-blueman-applet.sh")
     hl.exec_cmd("~/.config/hypr/portal-resize.sh")
-    hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
 end)
 
 hl.env("XCURSOR_SIZE", "30")

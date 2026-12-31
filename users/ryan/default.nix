@@ -330,6 +330,10 @@ in {
         '';
     };
 
+    # Desktop-wide dark preference. The settings portal passes this to GTK apps,
+    # Chrome, and Electron, so sites see prefers-color-scheme: dark.
+    dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+
     # Qt menus and controls need a style as well as GNOME's dark preference.
     qt = {
         enable = true;
